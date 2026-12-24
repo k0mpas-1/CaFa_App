@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAFA — Симулятор фермы и исследование пещер</title>
+  <meta name="description" content="CAFA — инди-игра о балансе мирного фермерства и опасного фарма мобов в процедурно генерируемых пещерах.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 4L8 14v20l16 10 16-10V14L24 4z" stroke="#2c4c5b" stroke-width="2.5" fill="#a8c8d4"/>
+          <path d="M24 14v20M16 18l16 10M32 18L16 28" stroke="#73a3b5" stroke-width="2"/>
+          <circle cx="24" cy="24" r="4" fill="#2c4c5b"/>
+        </svg>
+        CAFA
+      </a>
+      <button class="burger" aria-label="Меню" type="button">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <a href="/" class="active">Главная</a>
+        <a href="/caves.html">Пещеры и Мобы</a>
+        <a href="/farm.html">Ферма и Крафт</a>
+        <a href="/journal.html">Журнал</a>
+        <a href="/download.html">Об игре / Скачать</a>
+      </nav>
+      <div class="auth-area" id="auth-area">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </header>
+  <div class="nav-overlay"></div>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>CAFA</h1>
+        <p class="tagline">
+          Баланс между мирным фермерством на поверхности и опасным фармом мобов в глубинах пещер.
+          Выращивай редкие культуры, спускайся в процедурные гроты, крафти снаряжение и побеждай стражей глубин.
+        </p>
+        <div class="hero-btns">
+          <a href="/download.html" class="btn btn-primary">Играть / Скачать демо</a>
+          <a href="/journal.html" class="btn btn-secondary">Журнал экспедиций</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Ground -->
+          <rect x="40" y="232" width="240" height="16" rx="4" fill="#2C3E50" opacity="0.25"/>
+          <!-- Farm plot (left) -->
+          <rect x="48" y="168" width="96" height="64" rx="6" fill="#A9C5D3" stroke="#5D7A8C" stroke-width="2"/>
+          <line x1="48" y1="189" x2="144" y2="189" stroke="#5D7A8C" stroke-width="1.5"/>
+          <line x1="48" y1="210" x2="144" y2="210" stroke="#5D7A8C" stroke-width="1.5"/>
+          <!-- Plants — symmetric stems -->
+          <line x1="72" y1="189" x2="72" y2="168" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="72" cy="162" r="6" fill="#5D7A8C"/>
+          <line x1="96" y1="210" x2="96" y2="184" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="96" cy="178" r="7" fill="#2C3E50"/>
+          <line x1="120" y1="189" x2="120" y2="172" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="120" cy="166" r="5" fill="#5D7A8C"/>
+          <!-- Cave arch (right) — geometric, centered -->
+          <path d="M200 232 V176 A40 40 0 0 1 280 176 V232 Z" fill="#2C3E50"/>
+          <path d="M216 232 V184 A24 24 0 0 1 264 184 V232 Z" fill="#1a2e38"/>
+          <!-- Crystal — centered diamond, symmetric -->
+          <polygon points="160,48 184,96 160,128 136,96" fill="#A9C5D3" stroke="#2C3E50" stroke-width="2"/>
+          <polygon points="160,64 172,96 160,116 148,96" fill="#5D7A8C"/>
+          <circle cx="160" cy="96" r="5" fill="#2C3E50"/>
+          <!-- Pickaxe — balanced next to cave -->
+          <line x1="236" y1="96" x2="268" y2="128" stroke="#2C3E50" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="228,88 248,80 256,96 236,104" fill="#5D7A8C" stroke="#2C3E50" stroke-width="1.5"/>
+          <!-- Small floating crystals — aligned grid -->
+          <polygon points="72,72 80,88 72,100 64,88" fill="#A9C5D3" opacity="0.85"/>
+          <polygon points="104,52 110,64 104,74 98,64" fill="#5D7A8C" opacity="0.8"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="cycle">
+      <div class="section-title">
+        <h2>Игровой цикл CAFA</h2>
+        <p>Шесть ключевых механик, которые связывают ферму и пещеры в единый цикл прогресса</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" data-cycle="01" tabindex="0" role="button">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><path d="M24 38V22M16 30c0-8 8-14 8-14s8 6 8 14" stroke="#73a3b5" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="24" cy="40" rx="12" ry="4" fill="#a8c8d4"/><circle cx="24" cy="18" r="3" fill="#2c4c5b"/></svg>
+          <div class="card-number">01</div>
+          <h3>Обустройство фермы</h3>
+          <p>Посадка редких подземных культур, уход за грядками и сбор урожая для крафта зелий.</p>
+        </article>
+        <article class="card" data-cycle="02" tabindex="0" role="button">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><path d="M10 38c8-18 20-18 28 0" stroke="#73a3b5" stroke-width="2.5" fill="none"/><path d="M16 38c5-12 11-12 16 0" stroke="#2c4c5b" stroke-width="2" fill="none"/><circle cx="24" cy="20" r="4" fill="#a8c8d4"/></svg>
+          <div class="card-number">02</div>
+          <h3>Спуск в пещеры</h3>
+          <p>Исследование процедурно генерируемых уровней с рудой, кристаллами и тайниками.</p>
+        </article>
+        <article class="card" data-cycle="03" tabindex="0" role="button">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="28" rx="14" ry="10" fill="#a8c8d4" stroke="#73a3b5" stroke-width="2"/><circle cx="18" cy="26" r="2.5" fill="#2c4c5b"/><circle cx="30" cy="26" r="2.5" fill="#2c4c5b"/><path d="M20 32h8" stroke="#2c4c5b" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div class="card-number">03</div>
+          <h3>Фарм мобов</h3>
+          <p>Сражения с пещерными существами ради редкого лута и опыта.</p>
+        </article>
+        <article class="card" data-cycle="04" tabindex="0" role="button">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><path d="M14 34l10-20 10 20H14z" fill="#a8c8d4" stroke="#73a3b5" stroke-width="2"/><path d="M20 28h8M22 22h4" stroke="#2c4c5b" stroke-width="1.5"/></svg>
+          <div class="card-number">04</div>
+          <h3>Крафт и снаряжение</h3>
+          <p>Переплавка добытой руды и ресурсов с фермы в мощное оружие, броню и инструменты.</p>
+        </article>
+        <article class="card" data-cycle="05" tabindex="0" role="button">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><rect x="12" y="22" width="24" height="16" rx="2" fill="#a8c8d4" stroke="#73a3b5" stroke-width="2"/><path d="M18 22V16a6 6 0 0 1 12 0v6" stroke="#2c4c5b" stroke-width="2"/><circle cx="24" cy="30" r="3" fill="#2c4c5b"/></svg>
+          <div class="card-number">05</div>
+          <h3>Прокачка базы</h3>
+          <p>Улучшение построек на ферме, открытие новых станков и автоматизация полива.</p>
+        </article>
+        <article class="card" data-cycle="06" tabindex="0" role="button">
+          <svg class="card-icon" viewBox="0 0 48 48" fill="none"><path d="M24 8l4 12h12l-10 8 4 12-10-7-10 7 4-12-10-8h12z" fill="#a8c8d4" stroke="#73a3b5" stroke-width="1.5"/><circle cx="24" cy="24" r="5" fill="#2c4c5b"/></svg>
+          <div class="card-number">06</div>
+          <h3>Боссы глубин</h3>
+          <p>Подготовка эликсиров с фермы для битвы со стражами нижних ярусов пещер.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cycle modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Закрыть">&times;</button>
+      <div class="modal-number"></div>
+      <h3 class="modal-title"></h3>
+      <p class="modal-desc"></p>
+      <ul class="modal-list"></ul>
+      <a href="/caves.html" class="btn btn-outline">Перейти к пещерам и мобам</a>
+    </div>
+  </div>
+
+  <!-- Auth modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Закрыть">&times;</button>
+      <div class="auth-tabs">
+        <button type="button" class="active" data-auth-tab="login">Вход</button>
+        <button type="button" data-auth-tab="register">Регистрация</button>
+      </div>
+      <div class="auth-error" id="auth-error"></div>
+      <form class="auth-form" id="login-form">
+        <div class="form-group">
+          <label for="login-username">Логин</label>
+          <input type="text" id="login-username" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Пароль</label>
+          <input type="password" id="login-password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Войти</button>
+        <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--text-muted);text-align:center">
+          Демо: <strong>demo</strong> / <strong>demo123</strong>
+        </p>
+      </form>
+      <form class="auth-form" id="register-form" style="display:none">
+        <div class="form-group">
+          <label for="reg-username">Логин</label>
+          <input type="text" id="reg-username" required minlength="3" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Пароль (мин. 6 символов)</label>
+          <input type="password" id="reg-password" required minlength="6" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Создать аккаунт</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© 2026 CAFA — Indie Farm &amp; Cave Explorer</p>
+      <div class="footer-links">
+        <a href="/">Главная</a>
+        <a href="/caves.html">Пещеры</a>
+        <a href="/farm.html">Ферма</a>
+        <a href="/journal.html">Журнал</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Об игре / Скачать — CAFA</title>
+  <meta name="description" content="Системные требования, лог обновлений и скачивание демо-версии CAFA.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 4L8 14v20l16 10 16-10V14L24 4z" stroke="#2c4c5b" stroke-width="2.5" fill="#a8c8d4"/>
+          <path d="M24 14v20M16 18l16 10M32 18L16 28" stroke="#73a3b5" stroke-width="2"/>
+          <circle cx="24" cy="24" r="4" fill="#2c4c5b"/>
+        </svg>
+        CAFA
+      </a>
+      <button class="burger" aria-label="Меню" type="button"><span></span><span></span><span></span></button>
+      <nav class="nav">
+        <a href="/">Главная</a>
+        <a href="/caves.html">Пещеры и Мобы</a>
+        <a href="/farm.html">Ферма и Крафт</a>
+        <a href="/journal.html">Журнал</a>
+        <a href="/download.html" class="active">Об игре / Скачать</a>
+      </nav>
+      <div class="auth-area" id="auth-area"></div>
+    </div>
+  </header>
+  <div class="nav-overlay"></div>
+
+  <main class="main">
+    <div class="page-hero">
+      <h1>Об игре / Скачать</h1>
+      <p>Демо-версия 0.1 Alpha доступна для тестирования. Оставьте отзыв — он помогает нам делать CAFA лучше.</p>
+    </div>
+
+    <section>
+      <div class="section-title"><h2>Системные требования</h2></div>
+      <div class="sys-req">
+        <div class="sys-card">
+          <h3>Минимальные</h3>
+          <ul>
+            <li>ОС: Windows 10 / Linux / macOS 11+</li>
+            <li>Процессор: Dual-core 2.0 GHz</li>
+            <li>ОЗУ: 4 GB</li>
+            <li>Видео: Intel HD 4000 / аналог</li>
+            <li>Место на диске: 1.5 GB</li>
+            <li>DirectX: 11</li>
+          </ul>
+        </div>
+        <div class="sys-card">
+          <h3>Рекомендуемые</h3>
+          <ul>
+            <li>ОС: Windows 11 / актуальный Linux / macOS 13+</li>
+            <li>Процессор: Quad-core 3.0 GHz</li>
+            <li>ОЗУ: 8 GB</li>
+            <li>Видео: GTX 1050 / RX 560 / аналог</li>
+            <li>Место на диске: 2 GB SSD</li>
+            <li>DirectX: 12</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="changelog">
+        <h3>Лог обновлений — v0.1 Alpha</h3>
+        <div class="changelog-item">
+          <strong>v0.1.0 Alpha — 12.2025</strong>
+          <p>Первый публичный билд. Ферма (3 культуры), Верхние гроты, 3 типа мобов, базовый крафт зелий и инструментов, один мини-босс.</p>
+        </div>
+        <div class="changelog-item">
+          <strong>Планируется v0.2</strong>
+          <p>Кристальные шахты, новые мобы и рецепты, система улучшений построек, сохранение прогресса в облаке (опционально).</p>
+        </div>
+        <div class="changelog-item">
+          <strong>Планируется v0.3</strong>
+          <p>Лавовые глубины, боссы, автоматизация фермы, расширенный бестиарий и баланс.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-cta">
+      <button class="btn btn-primary" id="download-btn" type="button">Скачать демо CAFA 0.1 Alpha</button>
+      <p class="download-count">Скачано: <strong id="dl-count">…</strong> раз</p>
+      <p style="margin-top:0.5rem;font-size:0.9rem;color:var(--text-muted)">Windows / Linux / macOS · ~180 MB</p>
+    </section>
+
+    <section>
+      <form class="feedback-form" id="feedback-form" novalidate>
+        <h3>Обратная связь для тестеров</h3>
+        <div class="form-group">
+          <label for="fb-name">Имя</label>
+          <input type="text" id="fb-name" name="name" placeholder="Как к вам обращаться" autocomplete="name">
+          <span class="error">Укажите имя (минимум 2 символа)</span>
+        </div>
+        <div class="form-group">
+          <label for="fb-email">Email</label>
+          <input type="email" id="fb-email" name="email" placeholder="you@example.com" autocomplete="email">
+          <span class="error">Введите корректный email</span>
+        </div>
+        <div class="form-group">
+          <label for="fb-message">Сообщение</label>
+          <textarea id="fb-message" name="message" placeholder="Баги, идеи, впечатления…"></textarea>
+          <span class="error">Напишите хотя бы 10 символов</span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Отправить</button>
+        <div class="form-success">Спасибо! Сообщение сохранено в базе данных.</div>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="download-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Закрыть">&times;</button>
+      <h3>Загрузка демо-версии</h3>
+      <p style="color:var(--text-muted);margin-bottom:0.5rem">CAFA 0.1 Alpha · Indie build</p>
+      <div class="download-progress-wrap"><div class="download-progress"></div></div>
+      <p class="download-status">Подготовка файлов…</p>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem;text-align:center">Имитация загрузки. Счётчик скачиваний увеличивается в БД.</p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Закрыть">&times;</button>
+      <div class="auth-tabs">
+        <button type="button" class="active" data-auth-tab="login">Вход</button>
+        <button type="button" data-auth-tab="register">Регистрация</button>
+      </div>
+      <div class="auth-error" id="auth-error"></div>
+      <form class="auth-form" id="login-form">
+        <div class="form-group"><label for="login-username">Логин</label><input type="text" id="login-username" required autocomplete="username"></div>
+        <div class="form-group"><label for="login-password">Пароль</label><input type="password" id="login-password" required autocomplete="current-password"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Войти</button>
+        <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--text-muted);text-align:center">Демо: <strong>demo</strong> / <strong>demo123</strong></p>
+      </form>
+      <form class="auth-form" id="register-form" style="display:none">
+        <div class="form-group"><label for="reg-username">Логин</label><input type="text" id="reg-username" required minlength="3"></div>
+        <div class="form-group"><label for="reg-email">Email</label><input type="email" id="reg-email" required></div>
+        <div class="form-group"><label for="reg-password">Пароль</label><input type="password" id="reg-password" required minlength="6"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Создать аккаунт</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© 2026 CAFA — Indie Farm &amp; Cave Explorer</p>
+      <div class="footer-links">
+        <a href="/">Главная</a>
+        <a href="/caves.html">Пещеры</a>
+        <a href="/farm.html">Ферма</a>
+        <a href="/journal.html">Журнал</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Журнал экспедиций — CAFA</title>
+  <meta name="description" content="Личный журнал экспедиций и задач фермы CAFA. Полный CRUD-трекер прогресса.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 4L8 14v20l16 10 16-10V14L24 4z" stroke="#2c4c5b" stroke-width="2.5" fill="#a8c8d4"/>
+          <path d="M24 14v20M16 18l16 10M32 18L16 28" stroke="#73a3b5" stroke-width="2"/>
+          <circle cx="24" cy="24" r="4" fill="#2c4c5b"/>
+        </svg>
+        CAFA
+      </a>
+      <button class="burger" aria-label="Меню" type="button">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <a href="/">Главная</a>
+        <a href="/caves.html">Пещеры и Мобы</a>
+        <a href="/farm.html">Ферма и Крафт</a>
+        <a href="/journal.html" class="active">Журнал</a>
+        <a href="/download.html">Об игре / Скачать</a>
+      </nav>
+      <div class="auth-area" id="auth-area"></div>
+    </div>
+  </header>
+  <div class="nav-overlay"></div>
+
+  <main class="main">
+    <div class="page-hero">
+      <h1>Журнал экспедиций</h1>
+      <p>Трекер прогресса: вылазки в пещеры, задачи фермы, крафт и лут. Полный цикл Create → Read → Update → Delete.</p>
+    </div>
+
+    <div class="journal-panel" id="journal-guest" style="display:none">
+      <div class="empty-state">
+        <p style="margin-bottom:1rem">Войдите или зарегистрируйтесь, чтобы вести журнал экспедиций.</p>
+        <button type="button" class="btn btn-primary" id="open-auth-btn">Войти / Регистрация</button>
+      </div>
+    </div>
+
+    <div class="journal-panel" id="journal-app" style="display:none">
+      <h2>Мои записи</h2>
+
+      <!-- Create form -->
+      <form id="exp-form" style="margin-bottom:1.5rem">
+        <input type="hidden" id="exp-id" value="">
+        <div class="filter-controls" style="margin-bottom:0.75rem">
+          <div class="filter-group" style="flex:1 1 12rem">
+            <label for="exp-title">Название *</label>
+            <input type="text" id="exp-title" required maxlength="120" placeholder="Спуск в Верхние гроты">
+          </div>
+          <div class="filter-group">
+            <label for="exp-location">Локация *</label>
+            <select id="exp-location" required>
+              <option value="Пещеры">Пещеры</option>
+              <option value="Ферма">Ферма</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="exp-difficulty">Сложность *</label>
+            <select id="exp-difficulty" required>
+              <option value="Легко">Легко</option>
+              <option value="Средне">Средне</option>
+              <option value="Сложно">Сложно</option>
+              <option value="Босс">Босс</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-controls" style="margin-bottom:0.75rem">
+          <div class="filter-group" style="flex:1 1 14rem">
+            <label for="exp-note">Заметка</label>
+            <input type="text" id="exp-note" maxlength="1000" placeholder="Что произошло / план">
+          </div>
+          <div class="filter-group" style="flex:1 1 10rem">
+            <label for="exp-loot">Лут / результат</label>
+            <input type="text" id="exp-loot" maxlength="200" placeholder="Слизь ×3, Руда ×2">
+          </div>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary" id="exp-submit-btn">Добавить запись</button>
+          <button type="button" class="btn btn-secondary" id="exp-cancel-btn" style="display:none">Отмена</button>
+        </div>
+      </form>
+
+      <!-- Filters -->
+      <div class="journal-toolbar">
+        <div class="filter-group">
+          <label for="filter-location">Локация</label>
+          <select id="filter-location">
+            <option value="">Все</option>
+            <option value="Пещеры">Пещеры</option>
+            <option value="Ферма">Ферма</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-completed">Статус</label>
+          <select id="filter-completed">
+            <option value="">Все</option>
+            <option value="false">Активные</option>
+            <option value="true">Выполненные</option>
+          </select>
+        </div>
+        <div class="filter-group" style="flex:1 1 10rem">
+          <label for="filter-search">Поиск</label>
+          <input type="text" id="filter-search" placeholder="По названию или заметке…">
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="filter-apply">Найти</button>
+      </div>
+
+      <div class="exp-list" id="exp-list">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Auth modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Закрыть">&times;</button>
+      <div class="auth-tabs">
+        <button type="button" class="active" data-auth-tab="login">Вход</button>
+        <button type="button" data-auth-tab="register">Регистрация</button>
+      </div>
+      <div class="auth-error" id="auth-error"></div>
+      <form class="auth-form" id="login-form">
+        <div class="form-group">
+          <label for="login-username">Логин</label>
+          <input type="text" id="login-username" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Пароль</label>
+          <input type="password" id="login-password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Войти</button>
+        <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--text-muted);text-align:center">
+          Демо: <strong>demo</strong> / <strong>demo123</strong>
+        </p>
+      </form>
+      <form class="auth-form" id="register-form" style="display:none">
+        <div class="form-group">
+          <label for="reg-username">Логин</label>
+          <input type="text" id="reg-username" required minlength="3" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Пароль (мин. 6 символов)</label>
+          <input type="password" id="reg-password" required minlength="6" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Создать аккаунт</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© 2026 CAFA — Indie Farm &amp; Cave Explorer</p>
+      <div class="footer-links">
+        <a href="/">Главная</a>
+        <a href="/caves.html">Пещеры</a>
+        <a href="/farm.html">Ферма</a>
+        <a href="/journal.html">Журнал</a>
+        <a href="/download.html">Скачать</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
