@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The frontend is plain HTML/CSS/JS, so there is no build command:
+# Netlify publishes the frontend/ folder as it is.
+[build]
+  publish = "frontend"
